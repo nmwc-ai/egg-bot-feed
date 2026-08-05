@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>에그봇 인사이트</title>
+    <link>https://nmwc-ai.github.io/egg-bot-feed</link>
+    <atom:link href="https://nmwc-ai.github.io/egg-bot-feed/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>매일 아침 수집하는 인사이트·채용·사이드프로젝트 다이제스트</description>
+    <language>ko</language>
+    <lastBuildDate>Wed, 05 Aug 2026 02:45:53 GMT</lastBuildDate>
+    <generator>egg-bot</generator>
+    <copyright>각 항목의 저작권은 원 출처에 있습니다. 본 피드는 제목·링크·요약만 제공하며 전문은 반드시 원문 링크에서 확인해 주세요. 게재 중단 요청은 https://github.com/nmwc-ai/egg-bot-feed/issues 로 접수해 주시면 즉시 처리합니다.</copyright>
+
+  </channel>
+</rss>

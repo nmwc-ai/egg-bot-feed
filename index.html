@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>에그봇 인사이트 피드</title>
+<meta name="description" content="매일 아침 자동 수집되는 인사이트·채용·사이드프로젝트 다이제스트. JSON·RSS로 제공됩니다.">
+<link rel="alternate" type="application/rss+xml" title="에그봇 인사이트" href="https://nmwc-ai.github.io/egg-bot-feed/feed.xml">
+<style>
+:root{color-scheme:light dark;--fg:#1a1a1a;--bg:#fff;--muted:#666;--line:#e5e5e5;--code:#f6f6f6;--ok:#0a7a3d;--fail:#b42318}
+@media(prefers-color-scheme:dark){:root{--fg:#e8e8e8;--bg:#141414;--muted:#9a9a9a;--line:#2c2c2c;--code:#1e1e1e;--ok:#4ade80;--fail:#f87171}}
+*{box-sizing:border-box}
+body{margin:0;padding:2rem 1.25rem 4rem;font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:var(--fg);background:var(--bg)}
+main{max-width:760px;margin:0 auto}
+h1{font-size:1.75rem;margin:0 0 .25rem;letter-spacing:-.02em}
+h2{font-size:1.1rem;margin:2.5rem 0 .75rem;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 2rem}
+code{background:var(--code);padding:.15em .4em;border-radius:4px;font-size:.9em;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+pre{background:var(--code);padding:1rem;border-radius:8px;overflow-x:auto;font-size:.85rem;line-height:1.6}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{text-align:left;padding:.5rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.8rem;text-transform:uppercase;letter-spacing:.04em}
+.ok{color:var(--ok);font-weight:600}
+.fail{color:var(--fail);font-weight:600}
+.muted{color:var(--muted);font-size:.85em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.75rem;margin:1.5rem 0}
+.card{border:1px solid var(--line);border-radius:8px;padding:.9rem 1rem}
+.card b{display:block;font-size:1.6rem;letter-spacing:-.02em}
+.card span{color:var(--muted);font-size:.85rem}
+.notice{border-left:3px solid var(--line);padding:.25rem 0 .25rem 1rem;color:var(--muted);font-size:.9rem}
+a{color:inherit;text-underline-offset:2px}
+.tblwrap{overflow-x:auto}
+</style>
+</head>
+<body>
+<main>
+<h1>에그봇 인사이트 피드</h1>
+<p class="sub">매일 오전 9시(KST) 자동 갱신 · 최종 갱신 <code>2026-08-05T02:45:53.485Z</code></p>
+
+<div class="grid">
+<div class="card"><b>0</b><span>인사이트</span></div>
+<div class="card"><b>0</b><span>채용</span></div>
+<div class="card"><b>0</b><span>사이드프로젝트</span></div>
+<div class="card"><b>0/0</b><span>소스 정상</span></div>
+</div>
+
+<h2>엔드포인트</h2>
+<div class="tblwrap">
+<table>
+<tr><th>경로</th><th>설명</th></tr>
+<tr><td><code><a href="https://nmwc-ai.github.io/egg-bot-feed/today.json">/today.json</a></code></td><td>오늘자 다이제스트 전체 (JSON)</td></tr>
+<tr><td><code>/archive/2026-08-05.json</code></td><td>날짜별 보관본 (<code>YYYY-MM-DD</code>)</td></tr>
+<tr><td><code><a href="https://nmwc-ai.github.io/egg-bot-feed/feed.xml">/feed.xml</a></code></td><td>RSS 2.0 — 리더 구독용</td></tr>
+<tr><td><code><a href="https://nmwc-ai.github.io/egg-bot-feed/status.json">/status.json</a></code></td><td>소스별 크롤 성공/실패</td></tr>
+</table>
+</div>
+
+<h2>사용 예시</h2>
+<pre><code>curl -s https://nmwc-ai.github.io/egg-bot-feed/today.json | jq '.items.insight[] | {title, url}'</code></pre>
+<p class="muted">인증 없음 · CORS 전체 허용 · 정적 파일이라 호출 제한 없음. 다만 하루 한 번만 갱신되니 폴링은 그 주기에 맞춰 주세요.</p>
+
+<h2>응답 구조</h2>
+<pre><code>{
+  "version": "1.0",
+  "generated_at": "2026-08-05T00:12:33.000Z",
+  "date": "2026-08-05",
+  "counts":  { "insight": 0, "job": 0, "sideproject": 0 },
+  "items": {
+    "insight": [
+      {
+        "title":       "제목",
+        "url":         "https://...",
+        "description": "요약",
+        "source":      "출처명",
+        "tag":         "태그",
+        "category":    "insight",
+        "crawled_at":  "2026-08-05T00:10:00.000Z"
+      }
+    ],
+    "job": [], "sideproject": []
+  },
+  "sources": [ { "name": "GeekNews", "ok": true, "count": 12 } ],
+  "notice":  "..."
+}</code></pre>
+
+<h2>소스 상태 (2026-08-05)</h2>
+<div class="tblwrap">
+<table>
+<tr><th>소스</th><th>상태</th><th>수집</th><th>비고</th></tr>
+
+</table>
+</div>
+<p class="muted">총 0건 발행 · 실패 소스 0개. 크롤러가 조용히 깨져 낡은 데이터가 나가는 상황을 막기 위해 상태를 그대로 공개합니다.</p>
+
+<h2>저작권 및 게재 중단</h2>
+<p class="notice">각 항목의 저작권은 원 출처에 있습니다. 본 피드는 제목·링크·요약만 제공하며 전문은 반드시 원문 링크에서 확인해 주세요. 게재 중단 요청은 https://github.com/nmwc-ai/egg-bot-feed/issues 로 접수해 주시면 즉시 처리합니다.</p>
+
+<p class="muted" style="margin-top:2.5rem">
+생성: <a href="https://github.com/nmwc-ai/egg-bot-feed">nmwc-ai/egg-bot-feed</a> · NMWC
+</p>
+</main>
+</body>
+</html>
